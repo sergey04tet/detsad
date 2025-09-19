@@ -221,7 +221,7 @@
           <h3>Фото-видео галерея</h3>
         </div>
       </div>
-      <a href="gallery.html" class="flip-back yellow">
+      <a href="menu23.html" class="flip-back yellow">
         <div class="card-overlay">
           <h3>Фото-видео галерея</h3>
         </div>
@@ -254,12 +254,15 @@
         <p>3 июля — ДЕНЬ Республики Беларусь</p>
       </div>
     </a>
-    <a href="news-summer-games.html" class="news-card"> <div class="news-image" style="background-image: url('assets/news2.jpg');"></div> <div class="news-content"> <span class="news-date">25.06.2025</span> <h3>Чем занять детей летом</h3> <p>Весёлые игры с воздушным змеем на свежем воздухе</p> </div> </a> <a href="news-bubbles-day.html" class="news-card"> <div class="news-image" style="background-image: url('assets/news3.jpg');"></div> <div class="news-content"> <span class="news-date">18.06.2025</span> <h3>День мыльных пузырей</h3> <p>Праздник радости и волшебства для малышей</p> </div> </a> 
+    <a href="news-summer-games.html" class="news-card"> <div class="news-image" style="background-image: url('assets/news2.jpg');"></div> <div class="news-content"> <span class="news-date">25.06.2025</span> <h3>Чем занять детей летом</h3> <p>Весёлые игры с воздушным змеем на свежем воздухе</p> </div> </a> 
+    <a href="news-bubbles-day.html" class="news-card"> <div class="news-image" style="background-image: url('assets/news3.jpg');"></div> <div class="news-content"> <span class="news-date">18.06.2025</span> <h3>День мыльных пузырей</h3> <p>Праздник радости и волшебства для малышей</p> </div> </a> 
     <!-- Динамические карточки появятся ниже -->
   </div>
 
   <div class="news-add-wrapper">
     <button class="news-add-btn" onclick="openAuthModal()">🖊️ Добавить новость</button>
+    
+  <button id="logoutBtn" style="display:none;">🚪 Выйти</button>
   </div>
 </section>
 
@@ -287,6 +290,7 @@
       <button id="publishBtn">Опубликовать</button>
       <button class="modal-close">Отмена</button>
     </div>
+
   </div>
 </div>
 
@@ -298,22 +302,34 @@
   <div class="gallery-header">
     <h2>📸 Фотогалерея</h2>
     <p>Фотографии нашего садика</p>
-<!-- Галерея -->
- <div class="gallery-grid">
-  <div class="gallery-item" style="background-image: url('assets/photo1.jpg');"></div>
-  <div class="gallery-item" style="background-image: url('assets/photo2.jpg');"></div>
-  <div class="gallery-item" style="background-image: url('assets/photo3.jpg');"></div>
-  <div class="gallery-item" style="background-image: url('assets/photo4.jpg');"></div>
-  <div class="gallery-item" style="background-image: url('assets/photo5.jpg');"></div>
-  <div class="gallery-item" style="background-image: url('assets/photo6.jpg');"></div>
-  <div class="gallery-item" style="background-image: url('assets/photo7.jpg');"></div>
-  <div class="gallery-item" style="background-image: url('assets/photo8.jpg');"></div>
-  <div class="gallery-item" style="background-image: url('assets/photo9.jpg');"></div>
-  <div class="gallery-item" style="background-image: url('assets/photo10.jpg');"></div>
-  <div class="gallery-item" style="background-image: url('assets/photo11.jpg');"></div>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item" data-title="Игровая комната" style="background-image: url('assets/photo1.jpg');"></div>
+    <div class="gallery-item" data-title="Прогулка на улице" style="background-image: url('assets/photo2.jpg');"></div>
+    <div class="gallery-item" data-title="Праздник осени" style="background-image: url('assets/photo3.jpg');"></div>
+    <div class="gallery-item" data-title="Занятия с педагогом" style="background-image: url('assets/photo4.jpg');"></div>
+    <div class="gallery-item" data-title="Музыкальный зал" style="background-image: url('assets/photo5.jpg');"></div>
+    <div class="gallery-item" data-title="Творческая мастерская" style="background-image: url('assets/photo6.jpg');"></div>
+    <div class="gallery-item" data-title="Спортивные игры" style="background-image: url('assets/photo7.jpg');"></div>
+    <div class="gallery-item" data-title="Новогодний утренник" style="background-image: url('assets/photo8.jpg');"></div>
+    <div class="gallery-item" data-title="Комната отдыха" style="background-image: url('assets/photo9.jpg');"></div>
+    <div class="gallery-item" data-title="Экскурсия" style="background-image: url('assets/photo10.jpg');"></div>
+    <div class="gallery-item" data-title="Весёлые моменты" style="background-image: url('assets/photo11.jpg');"></div>
+  </div>
+</section>
+
+<!-- Модальное окно -->
+<div id="galleryModal" class="gallery-modal">
+  <div class="gallery-modal-wrapper">
+    <span class="gallery-close">&times;</span>
+    <img id="modalImage" class="gallery-modal-image" src="" alt="Просмотр фото" />
+  </div>
 </div>
 
-</section>
+
+
+
 
 <section class="habits-section">
   <div class="habits-header">
@@ -506,6 +522,7 @@
   const newsDate = document.getElementById("newsDate");
   const newsImage = document.getElementById("newsImage");
   const newsGrid = document.getElementById("newsGrid");
+  const logoutBtn = document.getElementById("logoutBtn");
 
   let editingIndex = null;
   let uploadedImage = "";
@@ -531,14 +548,26 @@
     const hash = await hashPassword(password);
 
     const correctLogin = "admin";
-    const correctHash = "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4"; 
+    const correctHash = "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4";
 
     if (login === correctLogin && hash === correctHash) {
+      localStorage.setItem("isAdmin", "true");
       authModal.style.display = "none";
       formModal.style.display = "flex";
+      logoutBtn.style.display = "inline-block";
+      renderNews();
     } else {
       alert("Неверный логин или пароль.");
     }
+  };
+
+  // 🚪 Выход
+  logoutBtn.onclick = () => {
+    localStorage.removeItem("isAdmin");
+    formModal.style.display = "none";
+    resetForm();
+    logoutBtn.style.display = "none";
+    renderNews();
   };
 
   // 🔐 SHA-256 хэширование
@@ -573,7 +602,6 @@
     const newsList = JSON.parse(localStorage.getItem("newsList") || "[]");
     const newItem = { title, text, date, image };
 
-    // 🛑 Проверка на дубликат
     const isDuplicate = newsList.some(item =>
       item.title === newItem.title && item.text === newItem.text
     );
@@ -608,24 +636,38 @@
   // 🖼️ Отображение новостей
   function renderNews() {
     const newsList = JSON.parse(localStorage.getItem("newsList") || "[]");
-    newsGrid.querySelectorAll(".news-card.dynamic").forEach(el => el.remove());
+    const isAdmin = localStorage.getItem("isAdmin") === "true";
+    newsGrid.querySelectorAll(".news-wrapper").forEach(el => el.remove());
 
     newsList.forEach((item, index) => {
-      const card = document.createElement("div");
+      const wrapper = document.createElement("div");
+      wrapper.className = "news-wrapper";
+
+      const card = document.createElement("a");
       card.className = "news-card dynamic";
+      card.href = `news.html?id=${index}`;
       card.innerHTML = `
         ${item.image ? `<div class="news-image" style="background-image: url('${item.image}')"></div>` : ""}
         <div class="news-content">
           <span class="news-date">${item.date}</span>
           <h3>${item.title}</h3>
           <p>${item.text}</p>
-          <div style="margin-top:12px;">
-            <button onclick="editNews(${index})">✏️ Редактировать</button>
-            <button onclick="deleteNews(${index})">🗑️ Удалить</button>
-          </div>
         </div>
       `;
-      newsGrid.appendChild(card);
+
+      wrapper.appendChild(card);
+
+      if (isAdmin) {
+        const controls = document.createElement("div");
+        controls.className = "news-controls";
+        controls.innerHTML = `
+          <button onclick="editNews(${index})">✏️ Редактировать</button>
+          <button onclick="deleteNews(${index})">🗑️ Удалить</button>
+        `;
+        wrapper.appendChild(controls);
+      }
+
+      newsGrid.appendChild(wrapper);
     });
   }
 
@@ -653,8 +695,15 @@
   }
 
   // 🚀 Инициализация
+  if (localStorage.getItem("isAdmin") === "true") {
+    logoutBtn.style.display = "inline-block";
+  }
+
   renderNews();
 </script>
+
+
+
 
 
 
@@ -770,24 +819,168 @@ setInterval(() => {
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   const submenuItems = document.querySelectorAll(".has-submenu");
+  const nav = document.querySelector(".nav");
+  let activeItem = null;
   let closeTimeout;
 
-  submenuItems.forEach(item => {
+  const showSubmenu = (item) => {
     const submenu = item.querySelector(".submenu");
+    if (!submenu) return;
 
+    // Скрыть предыдущее
+    if (activeItem && activeItem !== item) {
+      const prevSubmenu = activeItem.querySelector(".submenu");
+      if (prevSubmenu) {
+        prevSubmenu.style.opacity = "0";
+        prevSubmenu.style.visibility = "hidden";
+        prevSubmenu.style.transform = "translateY(10px)";
+      }
+    }
+
+    // Показать текущее
+    submenu.style.opacity = "1";
+    submenu.style.visibility = "visible";
+    submenu.style.transform = "translateY(0)";
+    activeItem = item;
+  };
+
+  const hideActiveSubmenu = () => {
+    if (activeItem) {
+      const submenu = activeItem.querySelector(".submenu");
+      if (submenu) {
+        submenu.style.opacity = "0";
+        submenu.style.visibility = "hidden";
+        submenu.style.transform = "translateY(10px)";
+      }
+      activeItem = null;
+    }
+  };
+
+  submenuItems.forEach(item => {
     item.addEventListener("mouseenter", () => {
       clearTimeout(closeTimeout);
-      submenu.style.display = "block";
+      showSubmenu(item);
     });
 
     item.addEventListener("mouseleave", () => {
       closeTimeout = setTimeout(() => {
-        submenu.style.display = "none";
-      }, 1500); // ⏱ задержка закрытия в миллисекундах
+        // Проверим, не наведён ли курсор на другой пункт
+        const hovered = document.querySelector(".has-submenu:hover");
+        if (!hovered) hideActiveSubmenu();
+      }, 1000);
     });
+
+    const submenu = item.querySelector(".submenu");
+    if (submenu) {
+      submenu.addEventListener("mouseenter", () => {
+        clearTimeout(closeTimeout);
+      });
+
+      submenu.addEventListener("mouseleave", () => {
+        closeTimeout = setTimeout(() => {
+          const hovered = document.querySelector(".has-submenu:hover");
+          if (!hovered) hideActiveSubmenu();
+        }, 1000);
+      });
+    }
+  });
+
+  // Глобально: если курсор ушёл за пределы всей навигации
+  document.addEventListener("mousemove", (e) => {
+    if (!nav.contains(e.target)) {
+      clearTimeout(closeTimeout);
+      closeTimeout = setTimeout(() => {
+        hideActiveSubmenu();
+      }, 1200);
+    }
   });
 });
 </script>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const galleryItems = document.querySelectorAll(".gallery-item");
+    const modal = document.getElementById("galleryModal");
+    const modalImage = document.getElementById("modalImage");
+
+    galleryItems.forEach(item => {
+      item.addEventListener("click", () => {
+        const bg = item.style.backgroundImage;
+        const url = bg.slice(5, -2);
+        modalImage.src = url;
+        modal.style.display = "flex";
+      });
+    });
+
+    modal.addEventListener("click", (e) => {
+      const wrapper = document.querySelector(".gallery-modal-wrapper");
+      if (!wrapper.contains(e.target)) {
+        modal.style.display = "none";
+      }
+    });
+
+    document.querySelector(".gallery-close").addEventListener("click", () => {
+      modal.style.display = "none";
+    });
+  });
+</script>
+
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const items = document.querySelectorAll(".gallery-item");
+    const grid = document.querySelector(".gallery-grid");
+    const gridRect = grid.getBoundingClientRect();
+    const placed = [];
+
+    const itemSize = 120;
+    const padding = 12;
+    const maxAttempts = 100;
+
+    items.forEach(item => {
+      let attempts = 0;
+      let placedSuccessfully = false;
+
+      while (!placedSuccessfully && attempts < maxAttempts) {
+        const top = Math.random() * (grid.offsetHeight - itemSize);
+        const left = Math.random() * (grid.offsetWidth - itemSize);
+
+        const newRect = {
+          top,
+          left,
+          right: left + itemSize,
+          bottom: top + itemSize
+        };
+
+        const overlaps = placed.some(existing => {
+          return !(
+            newRect.right + padding < existing.left ||
+            newRect.left - padding > existing.right ||
+            newRect.bottom + padding < existing.top ||
+            newRect.top - padding > existing.bottom
+          );
+        });
+
+        if (!overlaps) {
+          item.style.top = `${top}px`;
+          item.style.left = `${left}px`;
+          placed.push(newRect);
+          placedSuccessfully = true;
+        }
+
+        attempts++;
+      }
+
+      if (!placedSuccessfully) {
+        item.style.top = `0px`;
+        item.style.left = `0px`;
+      }
+    });
+  });
+</script>
+
+
 
 
 

@@ -279,24 +279,84 @@
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   const submenuItems = document.querySelectorAll(".has-submenu");
+  const nav = document.querySelector(".nav");
+  let activeItem = null;
   let closeTimeout;
 
-  submenuItems.forEach(item => {
+  const showSubmenu = (item) => {
     const submenu = item.querySelector(".submenu");
+    if (!submenu) return;
 
+    // Скрыть предыдущее
+    if (activeItem && activeItem !== item) {
+      const prevSubmenu = activeItem.querySelector(".submenu");
+      if (prevSubmenu) {
+        prevSubmenu.style.opacity = "0";
+        prevSubmenu.style.visibility = "hidden";
+        prevSubmenu.style.transform = "translateY(10px)";
+      }
+    }
+
+    // Показать текущее
+    submenu.style.opacity = "1";
+    submenu.style.visibility = "visible";
+    submenu.style.transform = "translateY(0)";
+    activeItem = item;
+  };
+
+  const hideActiveSubmenu = () => {
+    if (activeItem) {
+      const submenu = activeItem.querySelector(".submenu");
+      if (submenu) {
+        submenu.style.opacity = "0";
+        submenu.style.visibility = "hidden";
+        submenu.style.transform = "translateY(10px)";
+      }
+      activeItem = null;
+    }
+  };
+
+  submenuItems.forEach(item => {
     item.addEventListener("mouseenter", () => {
       clearTimeout(closeTimeout);
-      submenu.style.display = "block";
+      showSubmenu(item);
     });
 
     item.addEventListener("mouseleave", () => {
       closeTimeout = setTimeout(() => {
-        submenu.style.display = "none";
-      }, 1500); // ⏱ задержка закрытия в миллисекундах
+        // Проверим, не наведён ли курсор на другой пункт
+        const hovered = document.querySelector(".has-submenu:hover");
+        if (!hovered) hideActiveSubmenu();
+      }, 1000);
     });
+
+    const submenu = item.querySelector(".submenu");
+    if (submenu) {
+      submenu.addEventListener("mouseenter", () => {
+        clearTimeout(closeTimeout);
+      });
+
+      submenu.addEventListener("mouseleave", () => {
+        closeTimeout = setTimeout(() => {
+          const hovered = document.querySelector(".has-submenu:hover");
+          if (!hovered) hideActiveSubmenu();
+        }, 1000);
+      });
+    }
+  });
+
+  // Глобально: если курсор ушёл за пределы всей навигации
+  document.addEventListener("mousemove", (e) => {
+    if (!nav.contains(e.target)) {
+      clearTimeout(closeTimeout);
+      closeTimeout = setTimeout(() => {
+        hideActiveSubmenu();
+      }, 1200);
+    }
   });
 });
 </script>
+
 
 </body>
 </html>

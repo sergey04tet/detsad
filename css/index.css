@@ -106,12 +106,13 @@ a {
 
 
 /* Меню */
+/* 🌿 Основное меню */
 .nav-menu {
   display: flex;
   flex-direction: row;
   gap: 2rem;
   margin: 0;
-  padding: 8px 16px;
+  padding: 12px 20px;
   list-style: none;
   flex-grow: 1;
   justify-content: flex-end;
@@ -129,11 +130,12 @@ a {
 .submenu-toggle {
   color: #4a3f36;
   font-weight: 500;
-  font-size: 1rem;
+  font-size: 1.1rem;
   background: none;
   border: none;
   cursor: pointer;
-  padding: 10px 0;
+  padding: 12px 0;
+  line-height: 1.6;
   transition: opacity 0.2s ease;
   white-space: nowrap;
   text-decoration: none;
@@ -152,8 +154,8 @@ a {
   background-color: #fff8ec;
   border-radius: 12px;
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
-  padding: 16px 0;
-  min-width: 260px;
+  padding: 20px 0;
+  min-width: 300px;
   width: max-content;
   max-width: 100%;
   opacity: 0;
@@ -175,8 +177,9 @@ a {
 
 .submenu li a {
   display: block;
-  padding: 14px 24px;
-  font-size: 15px;
+  padding: 16px 28px;
+  font-size: 16px;
+  line-height: 1.6;
   color: #3e3a36;
   text-decoration: none;
   transition: background 0.2s ease, transform 0.2s ease;
@@ -186,8 +189,8 @@ a {
 
 .submenu li a:hover {
   background-color: #f0e6d8;
-  transform: translateX(4px);
-  border-left: 3px solid #d4bfa3;
+  transform: translateX(6px);
+  border-left: 4px solid #d4bfa3;
 }
 
 /* 📱 Бургер-кнопка */
@@ -236,8 +239,8 @@ a {
     display: block;
     width: 100%;
     text-align: left;
-    padding: 12px 0;
-    font-size: 1rem;
+    padding: 14px 0;
+    font-size: 1.05rem;
   }
 
   .submenu {
@@ -256,8 +259,8 @@ a {
   }
 
   .submenu li a {
-    padding: 10px 0;
-    font-size: 0.9rem;
+    padding: 12px 0;
+    font-size: 1rem;
   }
 }
 
@@ -268,13 +271,14 @@ a {
 
   .nav-menu li a,
   .submenu-toggle {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .submenu li a {
-    font-size: 12px;
+    font-size: 14px;
   }
 }
+
 
 /* === Слайдер на всю ширину, фиксированная высота === */
     /* === Слайдер === */
@@ -1046,16 +1050,13 @@ a {
   margin-bottom: 40px;
 }
 
-/* 🎯 Контейнер для хаоса */
 .gallery-grid {
   position: relative;
   width: 100%;
-  height: 400px;
+  height: 320px;
   overflow: hidden;
 }
 
-
-/* 🌀 Элементы в хаотичном порядке */
 .gallery-item {
   position: absolute;
   width: 120px;
@@ -1063,13 +1064,42 @@ a {
   border-radius: 50%;
   background-size: cover;
   background-position: center;
+  background-color: #fefefe;
+  border: 4px solid #fff;
   box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-  transition: transform 0.3s ease;
-  animation: floatIn 0.6s ease forwards;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: floatIn 0.6s ease forwards, gentleFloat 6s ease-in-out infinite;
   cursor: pointer;
 }
 
-/* ✨ Анимация появления */
+.gallery-item:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+  z-index: 2;
+}
+
+/* Подпись при наведении */
+.gallery-item::after {
+  content: attr(data-title);
+  position: absolute;
+  bottom: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.gallery-item:hover::after {
+  opacity: 1;
+}
+
+/* Анимации */
 @keyframes floatIn {
   from {
     transform: scale(0.5) rotate(-20deg);
@@ -1081,12 +1111,61 @@ a {
   }
 }
 
-.gallery-item:hover {
-  transform: scale(1.1);
-  z-index: 2;
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
 }
 
-/* 📱 Адаптация — возвращаем сетку */
+/* Модальное окно */
+.gallery-modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.gallery-modal-wrapper {
+  position: relative;
+  max-width: 600px;
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  overflow: hidden;
+}
+
+.gallery-modal-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+.gallery-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background-color: rgba(0,0,0,0.5);
+  color: #fff;
+  font-size: 28px;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.gallery-close:hover {
+  background-color: rgba(255,255,255,0.2);
+}
+
+/* Адаптация */
 @media (max-width: 768px) {
   .gallery-grid {
     display: grid;
@@ -1108,7 +1187,12 @@ a {
   .gallery-header p {
     font-size: 1rem;
   }
+
+  .gallery-modal-wrapper {
+    max-width: 90%;
+  }
 }
+
 /* привычки */
 .habits-section {
   padding: 64px 24px;

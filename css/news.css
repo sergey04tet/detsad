@@ -18,7 +18,7 @@
 
   .top-banner {
     width: 100%;
-    max-width: 100vw;
+    max-width: 100%;
     background: linear-gradient(to right, #d32f2f, #c2185b);
     color: white;
     font-family: 'Segoe UI', sans-serif;
@@ -88,10 +88,14 @@ a {
   box-sizing: border-box;
 }
 
+
+
+
 /* Логотип */
 .nav-logo {
   display: flex;
   align-items: center;
+  gap: 8px;
   font-family: 'Playfair Display', serif;
   font-size: 1.6rem;
   font-weight: 600;
@@ -99,13 +103,15 @@ a {
   white-space: nowrap;
 }
 
+
 /* Меню */
+/* 🌿 Основное меню */
 .nav-menu {
   display: flex;
   flex-direction: row;
   gap: 2rem;
   margin: 0;
-  padding: 8px 16px;
+  padding: 12px 20px;
   list-style: none;
   flex-grow: 1;
   justify-content: flex-end;
@@ -123,11 +129,12 @@ a {
 .submenu-toggle {
   color: #4a3f36;
   font-weight: 500;
-  font-size: 1rem;
+  font-size: 1.1rem;
   background: none;
   border: none;
   cursor: pointer;
-  padding: 10px 0;
+  padding: 12px 0;
+  line-height: 1.6;
   transition: opacity 0.2s ease;
   white-space: nowrap;
   text-decoration: none;
@@ -146,10 +153,10 @@ a {
   background-color: #fff8ec;
   border-radius: 12px;
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
-  padding: 16px 0;
-  min-width: 260px;
+  padding: 20px 0;
+  min-width: 300px;
   width: max-content;
-  max-width: calc(100vw - 40px);
+  max-width: 100%;
   opacity: 0;
   visibility: hidden;
   transform: translateY(10px);
@@ -169,8 +176,9 @@ a {
 
 .submenu li a {
   display: block;
-  padding: 14px 24px;
-  font-size: 15px;
+  padding: 16px 28px;
+  font-size: 16px;
+  line-height: 1.6;
   color: #3e3a36;
   text-decoration: none;
   transition: background 0.2s ease, transform 0.2s ease;
@@ -180,8 +188,8 @@ a {
 
 .submenu li a:hover {
   background-color: #f0e6d8;
-  transform: translateX(4px);
-  border-left: 3px solid #d4bfa3;
+  transform: translateX(6px);
+  border-left: 4px solid #d4bfa3;
 }
 
 /* 📱 Бургер-кнопка */
@@ -230,8 +238,8 @@ a {
     display: block;
     width: 100%;
     text-align: left;
-    padding: 12px 0;
-    font-size: 1rem;
+    padding: 14px 0;
+    font-size: 1.05rem;
   }
 
   .submenu {
@@ -250,8 +258,8 @@ a {
   }
 
   .submenu li a {
-    padding: 10px 0;
-    font-size: 0.9rem;
+    padding: 12px 0;
+    font-size: 1rem;
   }
 }
 
@@ -262,80 +270,57 @@ a {
 
   .nav-menu li a,
   .submenu-toggle {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .submenu li a {
-    font-size: 12px;
+    font-size: 14px;
   }
 }
 
-.staff-cards {
-  max-width: 1000px;
+
+
+.article-wrapper {
+  max-width: 800px;
   margin: 60px auto;
-  padding: 0 20px;
-  text-align: center;
+  padding: 0 24px;
+  font-family: 'Segoe UI', sans-serif;
+  color: #3e3a36;
 }
 
-.staff-cards h2 {
-  font-size: 2rem;
-  color: #c2185b;
+.article-header {
+  text-align: center;
   margin-bottom: 40px;
 }
 
-.staff-row h3 {
-  font-size: 1.3rem;
-  color: #c2185b;
-  margin: 40px 0 20px;
-  border-bottom: 1px solid #e0d8ce;
-  padding-bottom: 6px;
-  text-align: center;
-}
-
-.staff-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 24px;
-}
-
-.staff-item {
-  width: 220px;
-  background-color: #ffffff;
-  border: 1px solid #e0d8ce;
-  border-radius: 14px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  padding: 16px;
-  text-align: center;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.staff-item:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-}
-
-.staff-photo {
-  width: 90px;
-  height: 110px;
-  object-fit: cover;
-  border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+.article-header h1 {
+  font-size: 2.4rem;
+  font-weight: 700;
   margin-bottom: 12px;
+  line-height: 1.3;
 }
 
-.staff-name {
+.article-date {
   font-size: 1rem;
-  color: #2a7db8;
-  margin-bottom: 6px;
+  color: #a58c7b;
 }
 
-.staff-role,
-.staff-edu {
-  font-size: 0.9rem;
-  margin-bottom: 4px;
-  color: #3e3a36;
+.article-body {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #5f5045;
 }
+
+.article-image {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  margin-bottom: 32px;
+}
+
+
 
 
 .kindergarten-footer {
