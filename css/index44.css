@@ -275,10 +275,27 @@ a {
 .kindergarten-footer {
   background: #f7f3ec;
   color: #3e3a36;
-  padding: 48px 24px 24px;
+  padding: 64px 32px 32px;
   font-size: 0.95rem;
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
 }
 
+/* 🌊 Декоративная волна сверху */
+.footer-wave {
+  position: relative;
+  top: -1px;
+  overflow: hidden;
+  line-height: 0;
+}
+.footer-wave svg {
+  display: block;
+  width: 100%;
+  height: 80px;
+}
+
+/* 📦 Верхняя часть футера */
 .footer-top {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -293,6 +310,7 @@ a {
   border-radius: 50%;
 }
 
+/* 📝 Заголовки */
 .footer-contacts h3,
 .footer-hours h3,
 .footer-subscribe h3 {
@@ -300,6 +318,7 @@ a {
   margin-bottom: 12px;
 }
 
+/* 📄 Текст и ссылки */
 .footer-contacts p,
 .footer-hours p,
 .footer-subscribe p,
@@ -309,10 +328,12 @@ a {
   text-decoration: none;
 }
 
+/* 📬 Подписка */
 .footer-subscribe form {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  align-items: start;
 }
 
 .footer-subscribe input {
@@ -320,72 +341,89 @@ a {
   border-radius: 8px;
   border: 1px solid #ccc;
   font-size: 1rem;
+  width: 100%;
+  max-width: 280px;
 }
 
 .footer-subscribe button {
   padding: 8px 12px;
-  background: #c9a67d;
+  background: linear-gradient(135deg, #c9a67d, #d8b48c);
   color: #fff;
   border: none;
   border-radius: 8px;
   cursor: pointer;
   font-size: 1rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
 
 .footer-subscribe button:hover {
-  background: #b88e65;
+  background: linear-gradient(135deg, #b88e65, #c9a67d);
 }
 
+/* 🤝 Партнёрский блок */
 .footer-partners {
+  background: #e3eaf2;
+  padding: 32px 24px;
+  border-radius: 16px;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.03);
+  margin-bottom: 32px;
   text-align: center;
-  margin-bottom: 24px;
 }
 
 .footer-partners h4 {
-  font-size: 1.1rem;
-  margin-bottom: 12px;
-  color: #3e3a36;
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  color: #2c3e50;
+  font-weight: 600;
 }
 
-/* ✅ Компактная сетка партнёров */
+.partner-note {
+  font-size: 0.9rem;
+  color: #5a6b7a;
+  margin-bottom: 16px;
+}
+
+/* 🧩 Сетка логотипов */
 .partner-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px; 
   justify-items: center;
   align-items: center;
-  margin-top: 12px;
-  padding: 0;
+  margin-top: 8px; 
 }
+
+
 
 .partner-grid a {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 60px;
-  transition: transform 0.3s ease;
+  height: 56px; /* 🔽 Было 60px */
+  padding: 4px; /* 🔽 Было 8px */
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+
 .partner-grid img {
-  width: 80px;
-  height: 45px;
+  max-width: 100%;
+  max-height: 42px; 
   object-fit: contain;
   opacity: 0.9;
   transition: transform 0.3s ease, opacity 0.3s ease;
-  margin: 0;
-  padding: 0;
-  border: none;
-  box-shadow: none;
+}
+
+
+.partner-grid a:hover {
+  transform: scale(1.05);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
 
 .partner-grid a:hover img {
-  transform: scale(1.05);
   opacity: 1;
-}
-
-/* Центрирование второго ряда вручную */
-.partner-grid a:nth-child(6) {
-  grid-column: 2 / span 3;
 }
 
 /* 📱 Адаптация */
@@ -407,25 +445,22 @@ a {
 
   .partner-grid {
     grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
-    gap: 10px;
+    gap: 12px;
   }
 
   .partner-grid img {
-    width: 70px;
-    height: 40px;
-  }
-
-  .partner-grid a:nth-child(6) {
-    grid-column: auto;
+    max-height: 40px;
   }
 }
 
+/* 🔻 Нижняя часть */
 .footer-bottom {
   text-align: center;
   font-size: 0.85rem;
   color: #7a6a5f;
   margin-top: 24px;
 }
+
 .recommended-items {
   max-width: 900px;
   margin: 60px auto;
