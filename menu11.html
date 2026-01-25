@@ -61,7 +61,21 @@
       <li><a href="menu11.html">Политика обработки данных</a></li>
     </ul>
   </li>
-
+  <li class="has-submenu">
+    <button class="submenu-toggle">Об Учреждении ▼</button>
+    <ul class="submenu">
+      <li><a href="menu12.html">Contacts, time work</a></li>
+      <li><a href="menu13.html">Structures tasks and functional</a></li>
+      <li><a href="menu14.html">Adminisration</a></li>
+      <li><a href="menu15.html">How u can apply at our child room</a></li>
+      <li><a href="menu16.html">Necessary documents</a></li>
+      <li><a href="menu17.html">Symbols</a></li>
+      <li><a href="menu18.html">Rates</a></li>
+      <li><a href="menu19.html">History and achievments</a></li>
+      <li><a href="menu20.html">Time to visit</a></li>
+      <li><a href="menu21.html">About us </a></li>
+    </ul>
+  </li>
   <li class="has-submenu">
     <button class="submenu-toggle">Об Учреждении ▼</button>
     <ul class="submenu">
@@ -399,6 +413,22 @@ document.addEventListener("DOMContentLoaded", function () {
     const submenu = item.querySelector(".submenu");
     if (!submenu) return;
 
+
+if (activeItem && activeItem !== item) {
+    const prevSubmenu = ActiveItem.querySelector (".submenu");
+    if (prevSubmenu) {
+        prevSubmenu.style.opacity = "0";
+        prevSubmenu.style.visibility = "hidden";
+        prevSubmenu.style.transform = translate(20px);
+    else (prevSubmenu) {
+     prevSubmenu.style.opacity = "1";
+        prevSubmenu.style.visibility = "hidden";
+        prevSubmenu.style.transform = translate(20px);
+        
+        
+    }
+    }
+      
     // Скрыть предыдущее
     if (activeItem && activeItem !== item) {
       const prevSubmenu = activeItem.querySelector(".submenu");
